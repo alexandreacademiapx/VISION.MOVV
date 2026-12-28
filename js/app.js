@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const P = window.PROJETOS, calmo = matchMedia('(prefers-reduced-motion: reduce)'), fino = matchMedia('(hover:hover) and (pointer:fine)'), estreito = matchMedia('(max-width:860px)');
+const P = window.PROJETOS, calmo = matchMedia('(prefers-reduced-motion: reduce)'), fino = matchMedia('(hover:hover) and (pointer:fine)'), estreito = matchMedia('(max-width:860px)'), celular = matchMedia('(max-width:560px)');
 const lim = (v, a, b) => Math.min(b, Math.max(a, v)), pad = n => String(n).padStart(3, '0');
 const guarda = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -103,7 +103,7 @@ new IntersectionObserver(([e]) => naTela = e.isIntersecting).observe(palco);
 
 /* ---------- mural de IA ---------- */
 const IA = P.find(p => p.id === 'ia-generativa'), mural = $('#mural');
-const MURAL = [[17, 25, 71, 63, 44, 4], [13, 8, 49, 42, 64], [5, 33, 84, 20, 66, 41], [23, 18, 62, 80, 6], [3, 47, 52, 58, 15, 28]];
+const MURAL = [[17, 25, 71, 63, 44, 64], [13, 8, 49, 42, 4], [5, 33, 84, 20, 66, 41], [23, 18, 62, 80, 6], [3, 47, 52, 58, 15, 28]];
 const dim = Object.fromEntries(IA.m.map(m => [m[0], m]));
 MURAL.forEach(ns => {
   const c = el('div', 'col');
@@ -129,11 +129,12 @@ function pares(itens, r) {
   return f;
 }
 function monta(cont, itens, r, no, ideal) {
-  const g = estreito.matches ? pares(itens, r) : filas(itens.map(r), ideal).map(([a, b]) => itens.slice(a, b));
+  if (estreito.matches) ideal *= .72; /* tablet: menos fotos por linha */
+  const g = celular.matches ? pares(itens, r) : filas(itens.map(r), ideal).map(([a, b]) => itens.slice(a, b));
   cont.replaceChildren(...g.map(fila => {
-    const d = el('div', 'fila'), s = fila.reduce((x, i) => x + r(i), 0), falta = (estreito.matches ? .62 : ideal * .74) - s;
+    const d = el('div', 'fila'), s = fila.reduce((x, i) => x + r(i), 0), falta = celular.matches ? 0 : ideal * .74 - s;
     fila.forEach((i, k) => { const n = no(i); n.style.setProperty('--r', r(i)); n.style.setProperty('--i', k); d.append(n); });
-    if (falta > .05) { const v = el('i'); v.style.flex = falta + ' 1 0'; d.append(v); }
+    if (falta > .05) { const v = el('i'); v.style.flex = falta * 10 + ' 1 0'; d.append(v); }
     return d;
   }));
 }
@@ -165,7 +166,9 @@ if (!fino.matches) obras.forEach(p => p.filme && meio.observe(cartoes[p.id]));
 let filtro = 'tudo';
 const doFiltro = f => obras.filter(p => f === 'tudo' || p.area.split(' ').includes(f));
 const montaGrade = () => monta(grade, doFiltro(filtro), raz, p => cartoes[p.id], 2.9);
-montaGrade(); obras.forEach(p => vis.observe(cartoes[p.id]));
+montaGrade(); /* as fotos comecam a abrir um pouco antes de entrar na tela: ninguem ve o vazio */
+const visFoto = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); visFoto.unobserve(e.target); } }), { rootMargin: '0px 0px 22% 0px' });
+obras.forEach(p => visFoto.observe(cartoes[p.id]));
 function anima(fn, depois) { if (!document.startViewTransition || calmo.matches) { fn(); depois && depois(); return; } const vt = document.startViewTransition(fn); vt.finished.catch(() => {}).then(() => depois && depois()); }
 function botoesFiltro() {
   $('#filtros').replaceChildren(...['tudo', 'filme', 'foto', 'cor'].map(f => {
@@ -213,7 +216,7 @@ function quadro(agora) {
       if (rm.top < H && rm.bottom > 0) { const p = lim((H * .86 - rm.top) / (rm.height + H * .28), 0, 1) * (palavras.length + 3); palavras.forEach((w, i) => w.style.setProperty('--o', lim((p - i) / 3, .16, 1).toFixed(3))); }
       const v = (y - yAnt) / Math.max(1, dt) * 16; vel += (v - vel) * k;
       const ru = mural.getBoundingClientRect();
-      if (ru.top < H && ru.bottom > 0) { const p = lim((H - ru.top) / (H + ru.height), 0, 1); cols.forEach((c, i) => { const sobra = c._h - ru.height; if (sobra > 0) { const f = i % 2 ? 1 - p : p; c.style.transform = `translate3d(0,${(-sobra * f + lim(vel, -40, 40) * (i % 2 ? .5 : -.5)).toFixed(1)}px,0)`; } }); }
+      if (ru.top < H && ru.bottom > 0) { const p = lim((H - ru.top) / (H + ru.height), 0, 1); cols.forEach((c, i) => { const sobra = Math.max(0, c._h - ru.height), f = i % 2 ? 1 - p : p; c.style.transform = `translate3d(0,${lim(-sobra * f + lim(vel, -40, 40) * (i % 2 ? .5 : -.5), -sobra, 0).toFixed(1)}px,0)`; }); }
       const re = retr.parentNode.getBoundingClientRect(); if (re.top < H && re.bottom > 0) retr.style.transform = `translate3d(0,${(((re.top + re.height / 2) - H / 2) / H * -5).toFixed(2)}%,0)`;
     }
     if (Math.abs(xAlvo - x) > .03) poeX(x + (xAlvo - x) * Math.min(1, pegaCor ? k * 4 : k * .75));
@@ -221,7 +224,8 @@ function quadro(agora) {
   }
   yAnt = y; requestAnimationFrame(quadro);
 }
-const mede = () => cols.forEach(c => c._h = c.offsetHeight);
+/* o mural nunca passa da coluna mais curta: sem buraco embaixo em tela nenhuma */
+const mede = () => { mural.style.height = ''; cols.forEach(c => c._h = c.offsetHeight); const menor = Math.min(...cols.map(c => c._h).filter(Boolean)); if (menor < mural.offsetHeight) mural.style.height = menor + 'px'; };
 
 /* secao atual no menu */
 const secs = new IntersectionObserver(es => es.forEach(e => { const a = $(`.menu a[href="#${e.target.id}"]`); if (a) e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }), { rootMargin: '-49% 0px -50% 0px' });
@@ -244,7 +248,7 @@ function desenha(p) {
   proj.replaceChildren();
   const fe = el('button', 'fecha', t('fechar')); fe.type = 'button'; fe.onclick = () => history.state && history.state.v ? history.back() : fecha();
   const cab = el('div', 'proj-topo ' + (larga ? 'larga' : 'alta') + (p.som ? ' com-som' : '')), nf = p.m.length; cab.style.cssText = `--r:${r};--w:${p.filme ? p.filme[0] : p.capa[1]}`;
-  cab.innerHTML = `<div class="proj-t"><p class="cat">${frase(p.cat[L])}</p><h2 id="projT"></h2></div><div class="proj-i"><p class="intro">${p.intro[L]}</p><div class="proj-x"><ul>${p.serv[L].map(s => `<li>${frase(s)}</li>`).join('')}</ul>${nf > 1 ? `<button type="button" class="desce">${t('fotos')(nf)}</button>` : ''}</div></div><div class="proj-m">${p.filme ? `<video src="${pasta}filme.mp4" poster="${pasta}capa.webp" width="${p.filme[0]}" height="${p.filme[1]}" controls playsinline muted loop preload="metadata" aria-label="${p.alt[L]}"></video>` : `<img src="${pasta}${p.capa[0]}.webp" width="${p.capa[1]}" height="${p.capa[2]}" alt="${p.alt[L]}">`}</div>`;
+  cab.innerHTML = `<div class="proj-t"><p class="cat">${frase(p.cat[L])}</p><h2 id="projT"></h2></div><div class="proj-i"><p class="intro">${p.intro[L]}</p><div class="proj-x"><ul>${p.serv[L].map(s => `<li>${frase(s)}</li>`).join('')}</ul>${nf > 1 ? `<button type="button" class="desce">${t('fotos')(nf)}</button>` : ''}</div></div><div class="proj-m">${p.filme ? `<video src="${pasta}filme.mp4${p.ini ? '#t=' + p.ini : ''}" poster="${pasta}capa.webp" width="${p.filme[0]}" height="${p.filme[1]}" controls playsinline muted loop preload="metadata" aria-label="${p.alt[L]}"></video>` : `<img src="${pasta}${p.capa[0]}.webp" width="${p.capa[1]}" height="${p.capa[2]}" alt="${p.alt[L]}">`}</div>`;
   $('h2', cab).textContent = p.t; proj.append(fe);
   if (p.som) {
     const v = $('video', cab), so = el('button', 'fecha som', `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="ondas" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span></span>`), txt = () => { $('span', so).textContent = t(v.muted ? 'somL' : 'somD'); so.classList.toggle('on', !v.muted); };

@@ -83,7 +83,7 @@ p{text-wrap:pretty}
 
 /* mural IA */
 .ia{padding-bottom:var(--sec)}
-.mural{height:min(150vh,1350px);overflow:hidden;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--vao);padding:0 var(--vao)}
+.mural{height:min(150vh,1350px);overflow:hidden;display:grid;align-items:start;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--vao);padding:0 var(--vao)}
 .col{display:grid;gap:var(--vao);align-content:start;will-change:transform}
 .col button{display:block;overflow:hidden;background:var(--fundo2);position:relative}
 .col img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--sai),opacity .5s}
@@ -98,13 +98,13 @@ p{text-wrap:pretty}
 .filtros small{font-size:14px;margin-left:5px;font-variant-numeric:tabular-nums}
 .grade{padding:0 var(--m);display:grid;gap:clamp(30px,3.200vw,54px)}
 .fila{display:flex;gap:var(--vao);align-items:flex-start}
-.item{display:block;text-align:left;min-width:0;flex:var(--r) 1 0}
+.item{display:block;text-align:left;min-width:0;flex:calc(var(--r)*10) 1 0}
 .item .q{display:block;position:relative;overflow:hidden;background:var(--fundo2);aspect-ratio:var(--r)}
 .item .q img,.item .q video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .item .q img{transition:transform 1.1s var(--sai)}
 .item .q video{opacity:0;transition:opacity .35s}
 .item.toca .q video{opacity:1}
-.js .item .q{clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--vai) calc(var(--i)*90ms)}
+.js .item .q{clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--sai) calc(var(--i)*70ms)}
 .js .item .q img{transform:scale(1.14)}
 .js .item.vis .q{clip-path:inset(0)}
 .js .item.vis .q img{transform:none}
@@ -195,7 +195,7 @@ p{text-wrap:pretty}
 [data-theme=light] .proj-luz canvas{filter:blur(12px) saturate(1.2) brightness(1.5)}
 .series{display:flex;flex-wrap:wrap;gap:4px 22px;padding:clamp(40px,5vw,72px) var(--m) 20px;justify-self:start}
 .gal{padding:var(--m);display:grid;gap:var(--vao)}
-.gal .fila>button{flex:var(--r) 1 0;aspect-ratio:var(--r);min-width:0;background:var(--fundo2);overflow:hidden}
+.gal .fila>button{flex:calc(var(--r)*10) 1 0;aspect-ratio:var(--r);min-width:0;background:var(--fundo2);overflow:hidden}
 .gal .fila>i{min-width:0}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--sai)}
 .prox{display:block;width:100%;text-align:left;padding:clamp(56px,8vw,120px) var(--m);margin-top:clamp(40px,5vw,80px);background:var(--fundo2)}

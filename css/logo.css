@@ -11,7 +11,7 @@
 [data-logo=abertura] .vl-c,[data-logo=rodape] .vl-c{pointer-events:auto;cursor:pointer}
 [data-logo=rodape] .vl-c{cursor:grab;touch-action:pan-y}
 [data-logo=rodape] .vl-pega{cursor:grabbing}
-@media (max-width:860px){
+@media (max-width:860px) and (max-aspect-ratio:1/1){
   [data-logo=abertura],[data-logo=rodape]{aspect-ratio:14.4/7.8}
   [data-logo=abertura] .vl-p,[data-logo=rodape] .vl-p{--u:calc(100cqw/14.4)}
   [data-logo=abertura] .vl-l,[data-logo=rodape] .vl-l{left:calc(var(--x2)*var(--u));top:calc(var(--y2)*var(--u))}

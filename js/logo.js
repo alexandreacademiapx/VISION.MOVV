@@ -110,7 +110,7 @@ function passo(d, agora, dt) {
   } else if (d.mini) d.ls.forEach(pinta);
   if (!d.mini) d.ls.forEach(l => l.pega || pinta(l));
 }
-const duas = matchMedia('(max-width:860px)'), getX = l => duas.matches ? [((l.i < 7 ? X[l.i] - 150 : X[l.i] - 1090)) / 100, (Y[l.i] - 225) / 100 + (l.i < 7 ? 0 : 3.85)] : [(X[l.i] - 150) / 100, (Y[l.i] - 225) / 100];
+const duas = matchMedia('(max-width:860px) and (max-aspect-ratio:1/1)'), getX = l => duas.matches ? [((l.i < 7 ? X[l.i] - 150 : X[l.i] - 1090)) / 100, (Y[l.i] - 225) / 100 + (l.i < 7 ? 0 : 3.85)] : [(X[l.i] - 150) / 100, (Y[l.i] - 225) / 100];
 
 /* um laco so para todas as logos; para fora da tela, com a aba oculta ou sem nada a mover */
 const vivo = d => d.naTela && (d.mini ? d.ativo || d.fila.length : true);
