@@ -1,0 +1,18 @@
+/* logo de recortes. 1 unidade (--u) = 100px do GIF original. O espaco e reservado aqui, sem salto de layout. */
+[data-logo]{display:block;position:relative;container-type:inline-size;width:100%;aspect-ratio:24/4;overflow:visible;user-select:none;-webkit-user-select:none}
+[data-logo=mini]{height:var(--logo-alt,30px);width:calc(var(--logo-alt,30px)*6)}
+.vl-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.js [data-logo]:not(.vl){color:transparent}
+.vl-p{--u:calc(100cqw/24);position:absolute;inset:0;display:block;pointer-events:none}
+.vl-l{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:0;height:0;display:block;z-index:var(--z,1)}
+.vl-anda .vl-l{will-change:transform}
+.vl-c{position:absolute;display:block;transform:translate(-50%,-50%);width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));background-repeat:no-repeat;background-position:calc(var(--bx)*var(--u)*-1) calc(var(--by)*var(--u)*-1);background-size:calc(var(--sw)*var(--u)) calc(var(--sh)*var(--u))}
+.vl-e .vl-c{opacity:0}
+[data-logo=abertura] .vl-c,[data-logo=rodape] .vl-c{pointer-events:auto;cursor:pointer}
+[data-logo=rodape] .vl-c{cursor:grab;touch-action:pan-y}
+[data-logo=rodape] .vl-pega{cursor:grabbing}
+@media (max-width:860px){
+  [data-logo=abertura],[data-logo=rodape]{aspect-ratio:14.4/7.8}
+  [data-logo=abertura] .vl-p,[data-logo=rodape] .vl-p{--u:calc(100cqw/14.4)}
+  [data-logo=abertura] .vl-l,[data-logo=rodape] .vl-l{left:calc(var(--x2)*var(--u));top:calc(var(--y2)*var(--u))}
+}

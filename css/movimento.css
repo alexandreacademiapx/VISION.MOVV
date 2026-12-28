@@ -1,0 +1,42 @@
+/* ---------- cursor: o V da logo ---------- */
+html.mira,html.mira *{cursor:none!important}
+html.mira :is(video[controls],input:not(#faixa),textarea,select){cursor:auto!important}
+.mira-c{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;contain:strict;opacity:0;transition:opacity .16s;view-transition-name:mira}
+.mira-c.on{opacity:1}
+.mira-c>*{position:absolute;left:0;top:0;will-change:transform}
+.mira-p svg{display:block;margin:-30px;overflow:visible}
+.mira-p .bate{transition:transform .18s cubic-bezier(.23,1,.32,1)}
+.mira-c.mao .bate{transform:scale(1.22)}
+.mira-c.aperta .bate{transform:scale(.84)}
+.mira-p .v{display:none}
+[data-v="0"] .v0,[data-v="1"] .v1,[data-v="2"] .v2{display:inline}
+/* papel recortado + a cor desalinhada da impressao, como no GIF */
+.mira-p .papel{fill:#fff;stroke:#fff;stroke-width:5;stroke-linejoin:round;paint-order:stroke;filter:drop-shadow(0 1px 1.5px #000a)}
+.mira-p .az{fill:#12e0ff;transform:translate(1.8px,.6px)}
+.mira-p .am{fill:#ffe000;transform:translate(-1.8px,-.6px)}
+.mira-p :is(.az,.am){transition:transform .14s}
+.mira-c.aperta .az{transform:translate(4px,1.5px)}
+.mira-c.aperta .am{transform:translate(-4px,-1.5px)}
+.mira-p .v0 .tinta{fill:#e8328f}
+.mira-p .v1 .tinta{fill:#0b0b0c}
+.mira-p .v2 .tinta{fill:#5b5560}
+/* etiqueta em recortes */
+.mira-r{display:flex;transform-origin:0 0}
+.mira-r b{display:block;margin-right:-2px;padding:3px 6px 4px;font:600 21px/1 "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;box-shadow:-2px 0 #12e0ff,2px 0 #ffe000,3px 0 #ff2a1a,0 3px 7px #0007;opacity:0;transform:translateY(8px) rotate(calc(var(--g)*3)) scale(.9);transition:opacity .1s,transform .1s}
+.mira-c.fala .mira-r b{opacity:1;transform:translateY(var(--y)) rotate(var(--g));transition:opacity .12s calc(var(--i)*28ms),transform .24s cubic-bezier(.23,1,.32,1) calc(var(--i)*28ms)}
+.mira-c.aperta .mira-r b{opacity:0;transition-delay:0s}
+::view-transition-group(mira){animation:none;z-index:20}
+::view-transition-old(mira){display:none}
+::view-transition-new(mira){animation:none;opacity:1;mix-blend-mode:normal}
+
+/* ---------- imagens ---------- */
+/* translate/scale separados: somam com o transform do estilo.css, sem brigar com a transicao dele */
+.mov .item .q :is(img,video){scale:1.090}
+.mov .item.perto .q :is(img,video){will-change:translate,transform}
+.mov .col img{scale:1.070}
+.mov .mural.perto img{will-change:translate}
+
+.gal button.espera{opacity:0;translate:0 34px}
+.gal button.chega{transition:opacity .5s cubic-bezier(.23,1,.32,1) calc(var(--i,0)*70ms),translate .8s cubic-bezier(.16,1,.3,1) calc(var(--i,0)*70ms)}
+
+@media (prefers-reduced-motion:reduce){.mira-c{display:none}.gal button.espera{opacity:1;translate:none}}

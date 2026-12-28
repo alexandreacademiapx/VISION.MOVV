@@ -1,0 +1,110 @@
+/* Barra do topo: duas capsulas. Tudo se move com clip-path, transform e opacity. */
+.topo{
+  --hub:#14191ccc; --hub-t:#fff; --hub-l:#ffffff24; --hub-p:#ffffff21; --on:#fff; --on-t:#0a0f12;
+  position:fixed;z-index:40;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+  padding:max(12px,env(safe-area-inset-top)) var(--m) 0;color:var(--hub-t);font-size:16px;font-weight:600;pointer-events:none;
+}
+[data-theme=light] .topo{--hub:#f7f9f9cc;--hub-t:#0a0f12;--hub-l:#0a0f1224;--hub-p:#0a0f1217;--on:#0a0f12;--on-t:#fff}
+.hub{position:relative;display:flex;align-items:center;height:54px;padding:5px}
+.hub::before,#btnMenu::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:99px;background:var(--hub);-webkit-backdrop-filter:blur(16px) saturate(1.400);backdrop-filter:blur(16px) saturate(1.400)}
+.hub::after,.marca::after,#btnMenu::after{content:"";position:absolute;inset:0;border-radius:99px;border:1px solid var(--hub-l);pointer-events:none}
+.js .hub{animation:hub-entra .8s var(--sai) backwards .15s}
+.js .hub-d{animation-delay:.25s}
+@keyframes hub-entra{from{transform:translateY(-90px)}}
+
+/* logo */
+.marca{position:relative;display:flex;align-items:center;height:54px;margin:-5px 0 -5px -5px;padding:0 20px 0 18px;border-radius:99px;pointer-events:auto}
+.marca>[data-logo]{display:block;min-width:0;transition:transform .16s var(--ui)}
+.marca>[data-logo]:empty::before{content:"vision.movv";font:600 24px/30px var(--disp)}
+.marca:active>[data-logo]{transform:scale(.96)}
+.marca-t{display:block;font:600 18px/30px var(--txt);letter-spacing:-.01em;white-space:nowrap;transition:transform .16s var(--ui)}
+.marca:active>.marca-t{transform:scale(.96)}
+.marca::after{opacity:0}
+
+/* links: uma pilula so, que segue o mouse e descansa na secao atual */
+.menu{position:relative;display:flex;pointer-events:auto}
+.menu a{position:relative;display:block;padding:0 17px;line-height:44px;border-radius:99px;transition:transform .16s var(--ui)}
+.menu a:active{transform:scale(.96)}
+.menu-p{position:absolute;inset:0;background:var(--hub-p);opacity:0;clip-path:inset(0 100% 0 0 round 99px);transition:clip-path .38s var(--ui),opacity .2s}
+.menu-p.on{opacity:1}
+
+/* seletores: a copia invertida e recortada, a cor troca exatamente na borda */
+.seg{position:relative;display:flex;pointer-events:auto}
+.seg button,.seg-b{min-width:44px;height:44px;padding:0 15px;display:grid;place-items:center;border-radius:99px;font-weight:600;line-height:1}
+.seg-c{display:flex;align-items:center;gap:8px;white-space:nowrap;transition:transform .16s var(--ui)}
+.seg button:active .seg-c{transform:scale(.94)}
+.seg-on{position:absolute;inset:0;display:flex;background:var(--on);color:var(--on-t);pointer-events:none;clip-path:inset(0 100% 0 0 round 99px);transition:clip-path .34s var(--vai)}
+.hub-div{width:1px;height:24px;margin:0 8px;background:var(--hub-l)}
+.sol,.lua{flex:none;overflow:visible}
+.raios,.sol,.corte{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--sai),opacity .25s}
+.raios{transform:scale(.84);opacity:.75}
+.sol{transform:rotate(-60deg)}
+[data-theme=light] .raios{transform:none;opacity:1}
+[data-theme=light] .sol{transform:none}
+[data-theme=light] .corte{transform:translate(4px,-4px)}
+.topo :focus-visible{outline:2px solid var(--brasa);outline-offset:2px}
+
+/* teclado e primeira medida: sem animacao */
+.topo.seco *,.topo.seco *::before,.topo.seco *::after{transition:none!important}
+
+@media (min-width:861px){
+  .hub-e::before{clip-path:inset(0 0 0 0 round 99px);transition:clip-path .45s var(--ui)}
+  .hub-e::after,.marca::after{transition:opacity .2s}
+  .menu{transition:opacity .28s .06s,transform .45s var(--ui)}
+  .hub-d{transition:transform .45s var(--ui)}
+  /* descendo a pagina: sobra so a logo; mouse ou teclado abrem de novo */
+  .topo.some:not(:has(:focus-visible)) .hub-e:not(:hover)::before{clip-path:inset(0 var(--corta,0px) 0 0 round 99px)}
+  .topo.some:not(:has(:focus-visible)) .hub-e:not(:hover)::after{opacity:0}
+  .topo.some:not(:has(:focus-visible)) .hub-e:not(:hover) .marca::after{opacity:1}
+  .topo.some:not(:has(:focus-visible)) .hub-e:not(:hover) .menu{opacity:0;transform:translateX(-14px);pointer-events:none;transition:opacity .14s,transform .3s var(--ui)}
+  .topo.some:not(:has(:focus-visible)) .hub-d{transform:translateY(-90px)}
+  #btnMenu{display:none}
+}
+@media (min-width:861px) and (max-width:1120px){
+  .menu a{padding:0 12px}
+  .seg-tema button,.seg-tema .seg-b{padding:0}
+  .rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (hover:hover) and (pointer:fine){
+  .seg button[aria-pressed=false]:hover .sol{transform:rotate(0)}
+  .seg button[aria-pressed=false]:hover .corte{transform:none}
+}
+
+@media (max-width:860px){
+  .marca{z-index:2;padding:0 16px 0 14px}
+  .hub-e{padding-right:0}
+  .hub-e::before,.hub-e::after,.marca,#btnMenu{transition:transform .35s var(--ui)}
+  .hub-e::before,.hub-e::after,.marca{transform-origin:0 50%}
+  #btnMenu{position:relative;z-index:2;width:54px;height:54px;border-radius:99px;display:grid;place-content:center;justify-items:center;gap:7px;pointer-events:auto;transform-origin:100% 50%}
+  .js #btnMenu{animation:hub-entra .8s var(--sai) backwards .25s}
+  #btnMenu i{width:22px;height:2px;background:currentColor;transition:transform .35s var(--ui)}
+  .topo.some:not(.aberto) :is(.marca,#btnMenu),.topo.some:not(.aberto) .hub-e::before,.topo.some:not(.aberto) .hub-e::after{transform:scale(.86)}
+  #btnMenu:active{transform:scale(.94)}
+  .aberto #btnMenu i:first-child{transform:translateY(4.500px) rotate(45deg)}
+  .aberto #btnMenu i:last-child{transform:translateY(-4.500px) rotate(-45deg)}
+
+  .menu{position:fixed;inset:0;height:100vh;height:100dvh;flex-direction:column;justify-content:center;padding:76px var(--m) calc(92px + env(safe-area-inset-bottom));background:var(--fundo);color:var(--tinta);font:500 min(14vw,11svh,76px)/1 var(--disp);text-transform:uppercase;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+  .menu a{padding:0;line-height:1.200;border-radius:0}
+  .menu a[aria-current]{color:var(--brasa)}
+  .menu-p{display:none}
+  .aberto .menu{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .25s}
+  .js .aberto .menu a{animation:menu-entra .5s var(--sai) backwards calc(var(--i,0)*45ms)}
+
+  /* tema e idioma ficam no pe do menu aberto */
+  .hub-d{position:fixed;z-index:2;left:var(--m);right:var(--m);bottom:calc(20px + env(safe-area-inset-bottom));visibility:hidden;opacity:0;pointer-events:none}
+  .js .hub-d{animation:none}
+  .hub-d::before{background:var(--hub-p);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .aberto .hub-d{visibility:visible;opacity:1;transition:opacity .3s .15s}
+  .topo:not(.aberto) .seg{pointer-events:none}
+  .seg{flex:1 1 auto}
+  .seg button,.seg-b{flex:1 1 auto;padding:0 10px}
+  .hub-div{margin:0 5px}
+}
+@keyframes menu-entra{from{opacity:0;transform:translateY(24px)}}
+
+/* troca de tema: o novo tema abre em circulo a partir do botao tocado */
+html.vt-tema::view-transition-old(root),html.vt-tema::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-tema::view-transition-new(root){z-index:1}
+html.vt-tema :is(body,main,main>*,.bt,.filtros button){transition:none!important}
+
+@media (prefers-reduced-transparency:reduce){.topo{--hub:#0a0e10}[data-theme=light] .topo{--hub:#f7f9f9}}
