@@ -48,6 +48,18 @@
 .topo.seco *,.topo.seco *::before,.topo.seco *::after{transition:none!important}
 
 @media (min-width:861px){
+  /* medidas do computador: barra baixa; o ::before devolve 42 px de area de toque aos botoes */
+  .topo{font-size:14px}
+  .hub{height:42px;padding:4px}
+  .marca{height:42px;margin:-4px 0 -4px -4px;padding:0 13px 0 15px}
+  .marca-t{font-size:15px}
+  .menu a{padding:0 12px;line-height:34px}
+  .seg button,.seg-b{min-width:38px;height:34px;padding:0 12px}
+  .seg button{position:relative}
+  .menu a::before,.seg button::before{content:"";position:absolute;inset:-4px 0}
+  .seg-c{gap:6px}
+  .sol,.lua{width:15px;height:15px}
+  .hub-div{height:18px;margin:0 5px}
   .hub-e::before{clip-path:inset(0 0 0 0 round 99px);transition:clip-path .45s var(--ui)}
   .hub-e::after,.marca::after{transition:opacity .2s}
   .menu{transition:opacity .28s .06s,transform .45s var(--ui)}
@@ -61,7 +73,7 @@
   #btnMenu{display:none}
 }
 @media (min-width:861px) and (max-width:1120px){
-  .menu a{padding:0 12px}
+  .menu a{padding:0 10px}
   .seg-tema button,.seg-tema .seg-b{padding:0}
   .rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
@@ -71,14 +83,15 @@
 }
 
 @media (max-width:860px){
-  .marca{z-index:2;padding:0 16px 0 14px}
-  .hub-e{padding-right:0}
+  .marca{z-index:2;height:46px;padding:0 14px 0 13px}
+  .marca-t{font-size:16px}
+  .hub-e{height:46px;padding-right:0}
   .hub-e::before,.hub-e::after,.marca,#btnMenu{transition:transform .35s var(--ui)}
   .hub-e::before,.hub-e::after,.marca{transform-origin:0 50%}
-  #btnMenu{position:relative;z-index:2;width:54px;height:54px;border-radius:99px;display:grid;place-content:center;justify-items:center;gap:7px;pointer-events:auto;transform-origin:100% 50%}
+  #btnMenu{position:relative;z-index:2;width:46px;height:46px;border-radius:99px;display:grid;place-content:center;justify-items:center;gap:7px;pointer-events:auto;transform-origin:100% 50%}
   .js #btnMenu{animation:hub-entra .8s var(--sai) backwards .25s}
-  #btnMenu i{width:22px;height:2px;background:currentColor;transition:transform .35s var(--ui)}
-  .topo.some:not(.aberto) :is(.marca,#btnMenu),.topo.some:not(.aberto) .hub-e::before,.topo.some:not(.aberto) .hub-e::after{transform:scale(.86)}
+  #btnMenu i{width:19px;height:2px;background:currentColor;transition:transform .35s var(--ui)}
+  .topo.some:not(.aberto) :is(.marca,#btnMenu),.topo.some:not(.aberto) .hub-e::before,.topo.some:not(.aberto) .hub-e::after{transform:scale(.96)}
   #btnMenu:active{transform:scale(.94)}
   .aberto #btnMenu i:first-child{transform:translateY(4.500px) rotate(45deg)}
   .aberto #btnMenu i:last-child{transform:translateY(-4.500px) rotate(-45deg)}
