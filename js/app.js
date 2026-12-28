@@ -9,29 +9,29 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 /* ---------- textos ---------- */
 const T = {
   pt: { pular: 'Pular para o conteúdo', nIA: 'IA', nTrab: 'Trabalhos', nCor: 'Cor', nEst: 'Estúdio', nCon: 'Contato',
-    papel: 'Direção com IA, filme e cor.<br>Joinville, para o mundo todo.',
+    papel: 'Especialista em IA generativa.<br>Campanhas, vídeos e curtas.',
     manifesto: 'A ideia vem primeiro. A tecnologia entra onde ela torna a imagem mais forte.',
     manifestoP: 'Da pesquisa visual à finalização, cada projeto é tratado como um sistema único de lente, luz, movimento, ritmo e cor.',
-    iaT: 'Mundos criados com IA', iaP: 'Personagens, produtos e atmosferas com direção visual do início ao fim.', iaB: 'Ver o arquivo completo',
+    iaT: 'Mundos criados com IA', iaP: 'Campanhas, vídeos e curtas com IA generativa. Personagens, produtos e cenários dirigidos do início ao fim.', iaB: 'Ver o arquivo completo',
     trT: 'Filme, foto e cor', coT: 'A cor conta metade da história', coP: 'Arraste para ver a mesma imagem antes e depois do color grading.', antes: 'Antes', depois: 'Depois',
-    esT: 'vision.movv é a prática audiovisual de Alexandre Machado', esP: 'Direção com IA, filmmaking, edição e color grading para marcas, artistas e projetos que precisam de uma linguagem visual própria.',
+    esT: 'Alexandre Machado, especialista em IA generativa', esP: 'A vision.movv é o meu estúdio. Crio campanhas, vídeos e curtas com IA generativa, e também filmo, fotografo, edito e faço color grading para marcas e artistas.',
     disp: 'Disponível para projetos selecionados e colaborações remotas.', ctP: 'Tem uma ideia em movimento?', ctT: 'Vamos criar algo que ainda não tem forma', ctB: 'Chamar no Instagram', voltar: 'Voltar ao topo',
     retrato: 'Alexandre Machado segurando uma câmera, com um halo verde ao fundo',
     f: { tudo: 'Tudo', filme: 'Filme', foto: 'Foto', cor: 'Cor' }, s: { tudo: 'Tudo', retratos: 'Retratos', produtos: 'Produtos', narrativas: 'Narrativas', atmosferas: 'Atmosferas', cafe: 'Café', paineis: 'Painéis' },
-    cap: ['Direção com IA', 'Filmmaking', 'Fotografia', 'Edição e motion', 'Color grading'],
-    somL: 'Ligar som', somD: 'Desligar som', fechar: 'Fechar', prox: 'Próximo projeto', abrir: 'Abrir projeto', mostra: n => n + ' trabalhos', ampliar: 'Ampliar imagem', ant: 'Imagem anterior', seg: 'Próxima imagem', pausa: 'Pausar montagem', toca: 'Tocar montagem', menuA: 'Abrir menu', menuF: 'Fechar menu', tClaro: 'Claro', tEscuro: 'Escuro', cena: { onda: 'Onda', cowboy: 'Cowboy', fuji: 'Monte Fuji', motocross: 'Motocross', fogo: 'Fogo', planicie: 'Planície', estrada: 'Estrada', trilha: 'Trilha' } },
+    cap: ['Campanhas e vídeos com IA', 'Filmmaking', 'Fotografia', 'Edição e motion', 'Color grading'],
+    somL: 'Ligar som', somD: 'Desligar som', fechar: 'Fechar', prox: 'Próximo projeto', abrir: 'Abrir projeto', mostra: n => n + ' trabalhos', ampliar: 'Ampliar imagem', fotos: n => `Ver as ${n} imagens`, ant: 'Imagem anterior', seg: 'Próxima imagem', pausa: 'Pausar montagem', toca: 'Tocar montagem', menuA: 'Abrir menu', menuF: 'Fechar menu', tClaro: 'Claro', tEscuro: 'Escuro', cena: { onda: 'Onda', cowboy: 'Cowboy', fuji: 'Monte Fuji', motocross: 'Motocross', fogo: 'Fogo', planicie: 'Planície', estrada: 'Estrada', trilha: 'Trilha' } },
   en: { pular: 'Skip to content', nIA: 'AI', nTrab: 'Work', nCor: 'Color', nEst: 'Studio', nCon: 'Contact',
-    papel: 'AI direction, film and color.<br>From Joinville, Brazil, worldwide.',
+    papel: 'Generative AI specialist.<br>Campaigns, videos and short films.',
     manifesto: 'The idea comes first. Technology enters where it makes the image stronger.',
     manifestoP: 'From visual research to finishing, every project is treated as a unique system of lens, light, movement, rhythm and color.',
-    iaT: 'Worlds made with AI', iaP: 'Characters, products and atmospheres, art directed from start to finish.', iaB: 'See the full archive',
+    iaT: 'Worlds made with AI', iaP: 'Campaigns, videos and short films made with generative AI. Characters, products and sets directed from start to finish.', iaB: 'See the full archive',
     trT: 'Film, photo and color', coT: 'Color tells half the story', coP: 'Drag to see the same image before and after color grading.', antes: 'Before', depois: 'After',
-    esT: 'vision.movv is the audiovisual practice of Alexandre Machado', esP: 'AI direction, filmmaking, editing and color grading for brands, artists and projects that need a visual language of their own.',
+    esT: 'Alexandre Machado, generative AI specialist', esP: 'vision.movv is my studio. I create campaigns, videos and short films with generative AI, and I also film, photograph, edit and color grade for brands and artists.',
     disp: 'Available for selected projects and remote collaborations.', ctP: 'Have an idea in motion?', ctT: 'Let’s create something that has no shape yet', ctB: 'Message on Instagram', voltar: 'Back to top',
     retrato: 'Alexandre Machado holding a camera with a green halo behind',
     f: { tudo: 'All', filme: 'Film', foto: 'Photo', cor: 'Color' }, s: { tudo: 'All', retratos: 'Portraits', produtos: 'Products', narrativas: 'Narratives', atmosferas: 'Atmospheres', cafe: 'Coffee', paineis: 'Boards' },
-    cap: ['AI direction', 'Filmmaking', 'Photography', 'Editing and motion', 'Color grading'],
-    somL: 'Sound on', somD: 'Sound off', fechar: 'Close', prox: 'Next project', abrir: 'Open project', mostra: n => n + ' projects', ampliar: 'Enlarge image', ant: 'Previous image', seg: 'Next image', pausa: 'Pause montage', toca: 'Play montage', menuA: 'Open menu', menuF: 'Close menu', tClaro: 'Light', tEscuro: 'Dark', cena: { onda: 'Wave', cowboy: 'Cowboy', fuji: 'Mount Fuji', motocross: 'Motocross', fogo: 'Fire', planicie: 'Plains', estrada: 'Road', trilha: 'Trail' } }
+    cap: ['AI campaigns and videos', 'Filmmaking', 'Photography', 'Editing and motion', 'Color grading'],
+    somL: 'Sound on', somD: 'Sound off', fechar: 'Close', prox: 'Next project', abrir: 'Open project', mostra: n => n + ' projects', ampliar: 'Enlarge image', fotos: n => `See all ${n} images`, ant: 'Previous image', seg: 'Next image', pausa: 'Pause montage', toca: 'Play montage', menuA: 'Open menu', menuF: 'Close menu', tClaro: 'Light', tEscuro: 'Dark', cena: { onda: 'Wave', cowboy: 'Cowboy', fuji: 'Mount Fuji', motocross: 'Motocross', fogo: 'Fire', planicie: 'Plains', estrada: 'Road', trilha: 'Trail' } }
 };
 let L = guarda('vision-language') === 'en' ? 'en' : 'pt';
 const t = k => T[L][k];
@@ -231,18 +231,26 @@ $$('main section[id]').forEach(s => secs.observe(s));
 const proj = $('#proj'), fundo = [$('main'), $('.topo'), $('.pe'), $('.pular')]; let aberto = null, volta = null, fechaPor = false;
 const prende = v => { document.body.classList.toggle('preso', v); fundo.forEach(f => f.inert = v); if (lenis) v ? lenis.stop() : lenis.start(); };
 const midias = p => p.m.map(m => [p.id, m]);
+/* luz de fundo: a capa em miniatura borrada; com filme tocando, acompanha as cores da cena */
+function luzDe(p, cab) {
+  const d = el('div', 'proj-luz'), cv = el('canvas'), v = $('video', cab), x = cv.getContext('2d'), im = new Image(); d.setAttribute('aria-hidden', 'true'); cv.width = 48; cv.height = 27; d.append(cv);
+  const poe = (o, w, h, a) => { const k = Math.max(48 / w, 27 / h); x.globalAlpha = a; x.drawImage(o, (48 - w * k) / 2, (27 - h * k) / 2, w * k, h * k); };
+  im.onload = () => poe(im, im.naturalWidth, im.naturalHeight, 1); im.src = `midia/${p.id}/${p.capa[0]}.webp`;
+  if (v && !calmo.matches) { let tl = 0; const f = n => { if (!cv.isConnected) return; if (n - tl > 80 && !v.paused && v.readyState > 1 && proj.scrollTop < innerHeight) { tl = n; poe(v, v.videoWidth, v.videoHeight, .14); } requestAnimationFrame(f); }; v.addEventListener('play', () => requestAnimationFrame(f), { once: true }); }
+  return d;
+}
 function desenha(p) {
   const r = p.filme ? p.filme[0] / p.filme[1] : raz(p), larga = r > 1, pasta = `midia/${p.id}/`;
   proj.replaceChildren();
   const fe = el('button', 'fecha', t('fechar')); fe.type = 'button'; fe.onclick = () => history.state && history.state.v ? history.back() : fecha();
-  const cab = el('div', 'proj-topo' + (larga ? ' larga' : ''));
-  cab.innerHTML = `<div class="proj-t"><p class="cat">${frase(p.cat[L])}</p><h2 id="projT"></h2><div><p class="intro">${p.intro[L]}</p><ul>${p.serv[L].map(s => `<li>${frase(s)}</li>`).join('')}</ul></div></div><div class="proj-m" style="--r:${r}">${p.filme ? `<video src="${pasta}filme.mp4" poster="${pasta}capa.webp" width="${p.filme[0]}" height="${p.filme[1]}" controls playsinline muted loop preload="metadata" aria-label="${p.alt[L]}"></video>` : `<img src="${pasta}${p.capa[0]}.webp" width="${p.capa[1]}" height="${p.capa[2]}" alt="${p.alt[L]}">`}</div>`;
+  const cab = el('div', 'proj-topo ' + (larga ? 'larga' : 'alta') + (p.som ? ' com-som' : '')), nf = p.m.length; cab.style.cssText = `--r:${r};--w:${p.filme ? p.filme[0] : p.capa[1]}`;
+  cab.innerHTML = `<div class="proj-t"><p class="cat">${frase(p.cat[L])}</p><h2 id="projT"></h2></div><div class="proj-i"><p class="intro">${p.intro[L]}</p><div class="proj-x"><ul>${p.serv[L].map(s => `<li>${frase(s)}</li>`).join('')}</ul>${nf > 1 ? `<button type="button" class="desce">${t('fotos')(nf)}</button>` : ''}</div></div><div class="proj-m">${p.filme ? `<video src="${pasta}filme.mp4" poster="${pasta}capa.webp" width="${p.filme[0]}" height="${p.filme[1]}" controls playsinline muted loop preload="metadata" aria-label="${p.alt[L]}"></video>` : `<img src="${pasta}${p.capa[0]}.webp" width="${p.capa[1]}" height="${p.capa[2]}" alt="${p.alt[L]}">`}</div>`;
   $('h2', cab).textContent = p.t; proj.append(fe);
   if (p.som) {
     const v = $('video', cab), so = el('button', 'fecha som', `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="ondas" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span></span>`), txt = () => { $('span', so).textContent = t(v.muted ? 'somL' : 'somD'); so.classList.toggle('on', !v.muted); };
     so.type = 'button'; so.onclick = () => { v.muted = !v.muted; if (!v.muted) { if (!v.volume) v.volume = 1; v.play().catch(() => {}); } txt(); }; v.addEventListener('volumechange', txt); txt(); proj.append(so);
   }
-  proj.append(cab);
+  cab.prepend(luzDe(p, cab)); proj.append(cab);
   const lista = midias(p);
   if (lista.length > 1) {
     const g = el('div', 'gal'); let serie = 'tudo';
@@ -252,7 +260,7 @@ function desenha(p) {
       Object.keys(t('s')).forEach(k => { const b = el('button', '', `${t('s')[k]}<small>${lista.filter(i => k === 'tudo' || i[1][3] === k).length}</small>`); b.type = 'button'; b.setAttribute('aria-pressed', k === serie); b.onclick = () => { serie = k; $$('button', s).forEach(x => x.setAttribute('aria-pressed', x === b)); anima(poe); }; s.append(b); });
       proj.append(s);
     }
-    poe(); proj.append(g); proj._refaz = poe;
+    poe(); $('.desce', cab).onclick = () => (g.previousElementSibling.matches('.series') ? g.previousElementSibling : g).scrollIntoView({ behavior: calmo.matches ? 'auto' : 'smooth' }); proj.append(g); proj._refaz = poe;
   } else proj._refaz = null;
   const n = P[(P.indexOf(p) + 1) % P.length], px = el('button', 'prox', `<span>${t('prox')}</span><b></b>`); px.type = 'button'; $('b', px).textContent = n.t;
   px.onclick = () => { history.replaceState({ v: 1 }, '', '#project/' + n.id); anima(() => { desenha(n); aberto = n; proj.scrollTop = 0; }, toca1); }; proj.append(px);
@@ -332,4 +340,17 @@ addEventListener('resize', () => { clearTimeout(tr); tr = setTimeout(() => { if 
 document.fonts && document.fonts.ready.then(() => { refazLinhas(); mede(); });
 if (document.readyState === 'complete') carregaQuadros(); else addEventListener('load', carregaQuadros);
 ultimo = performance.now(); requestAnimationFrame(quadro); if (location.hash.startsWith('#project/')) rota();
+
+/* ---------- botao de vidro: brilho segue o mouse; no Chromium a borda dobra a imagem de tras ---------- */
+$$('.bt.vidro').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--gx', (e.clientX - r.left).toFixed(0) + 'px'); b.style.setProperty('--gy', (e.clientY - r.top).toFixed(0) + 'px'); }, { passive: true });
+  if (!(navigator.userAgentData && navigator.userAgentData.brands.some(m => m.brand === 'Chromium')) || matchMedia('(prefers-reduced-transparency:reduce)').matches) return;
+  const s = el('div', 'sr'); s.setAttribute('aria-hidden', 'true'); document.body.append(s);
+  new ResizeObserver(() => {
+    const w = b.offsetWidth, h = b.offsetHeight; if (!w) return; const r = h / 2, q = h * .2;
+    const mapa = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="a"><stop stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#00f"/><stop offset="1" stop-color="#000"/></linearGradient><filter id="d"><feGaussianBlur stdDeviation="${q * .55}"/></filter></defs><rect width="${w}" height="${h}"/><rect width="${w}" height="${h}" rx="${r}" fill="url(#a)"/><rect width="${w}" height="${h}" rx="${r}" fill="url(#b)" style="mix-blend-mode:screen"/><rect x="${q}" y="${q}" width="${w - 2 * q}" height="${h - 2 * q}" rx="${r - q}" fill="#800080" filter="url(#d)"/></svg>`;
+    s.innerHTML = `<svg width="0" height="0"><filter id="lente" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,${encodeURIComponent(mapa)}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="-70" xChannelSelector="R" yChannelSelector="B"/></filter></svg>`;
+    b.style.backdropFilter = 'url(#lente) blur(2px) saturate(1.8) brightness(1.25)';
+  }).observe(b);
+});
 })();
